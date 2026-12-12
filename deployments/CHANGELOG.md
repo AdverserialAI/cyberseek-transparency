@@ -13,6 +13,19 @@ instead; its directory stays as published and is never completed.
 
 <!-- Add new releases directly below this line. -->
 
+## v0.1.0-rc.33-reboot-safe
+- Rolled out: 2026-12-12 05:56 UTC
+- Changes: The compose's start-up container (inference-auth-init) now keeps an existing proxy-to-inference token instead of writing a new one at every boot. After a plain reboot by the hosting provider on 2026-12-12 (the VM had been stopped over a billing default), the proxy and the inference server held different tokens and every inference request failed with HTTP 401 while attestation still passed; the service answered again at 07:48 UTC. Nothing else changed: same proxy image, OS image, enclave keys and TLS key.
+- Proxy: v0.1.0-rc.33
+- compose_hash: 697752049376de7693ee941e147a0224a70449ba5d44e0c2728d6709265dcff7
+- COMPOSE_DIGEST: sha256:6d4c5b7bc16753dc7daec6af6c44aee5b8d9a854c70a660f2efb77a3ed268093
+- OS image: dstack-0.6.5, os_image_hash 4771a29e03e93f0e2d5e37174cd8bb1112942c9689deb36b16c5df9e183d8623
+- MRTD, RTMR0-2: see policy.json
+- GPU policy (requirements.gpu_policy in the measured manifest): {"attest_gpu":false}, gpu_policy_hash 930188e08f58d0c555acff500a40be79c1f7e1d9ae23d26d901486cc9cc1a77d. GPU attestation by the OS is DISABLED by this policy
+- Images: ghcr.io/adverserialai/attest-proxy@sha256:5a41bcfb6d7f4f3d3df53ad5ac39a45d1d32a6db206e35c0380b81d56404824b, ghcr.io/adverserialai/gpu-evidence-collector@sha256:88484069fde3c53f054b7d02645ab075166a24c0a43c2006723f148941967f06, vllm/vllm-openai@sha256:91ee972ab751fb7180bc71c175865e36b091686600dca783d52b2511399810b3, ghcr.io/adverserialai/model-measurer@sha256:5f5f0653a7f75a1414a68a0e063ba7fb628f225cfb81e3a21512c206c7f4ad82, lmsysorg/sglang@sha256:b4f09a2ccbcfcc262d49600c3cd7f8581a793ea7d104947257b6a95500953b90
+- Operator-supplied variables (allowed_envs): CLOUDFLARE_API_TOKEN, HF_TOKEN, METER_INGRESS_SHARED_SECRET, NV_ATTESTATION_SERVICE_KEY
+- First history entry under this release: TO BE FILLED IN
+
 ## v0.1.0-rc.33-os-0.6.5
 - Status: VERIFIED LIVE. Policy completed on 2026-11-24 from the first live attestation this repository verified (fetched 19:13 UTC; published as pending before that). Against the completed policy the verifier printed PASS at 19:19 UTC, with the one warning gpu.os_attestation
 - Rolled out: 2026-11-24 (OS image replaced about 14:00 UTC, proxy up 14:47 UTC)
