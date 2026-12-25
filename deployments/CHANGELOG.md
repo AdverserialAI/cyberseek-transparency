@@ -13,6 +13,19 @@ instead; its directory stays as published and is never completed.
 
 <!-- Add new releases directly below this line. -->
 
+## v0.1.0-rc.33-os-0.6.7
+- Rolled out: 2026-12-24 about 17:00 UTC
+- Changes: The hosting provider (Phala) moved the VM to OS image dstack-0.6.7 on 2026-12-24 between about 16:00 and 17:30 UTC; the host node also reports version 0.6.7. os_image_hash, RTMR1 and RTMR2 changed with the image; os_image_hash e6cd2f2d...7ca5 is the value printed in the public Dstack-TEE/dstack mkosi-os-v0.6.7 release notes. MRTD, RTMR0, the compose and all enclave keys are unchanged. From the upgrade until the new policy was published on 2026-12-25, verifying clients rejected the endpoint and this history recorded FAIL (policy.os_image_hash, policy.rtmr1, policy.rtmr2). Earlier the same day, 05:25 to 13:13 UTC, GPU evidence was stale because the NVIDIA attestation API key had expired; it was replaced by re-sealing the operator variables, with no change to the measured configuration.
+- Proxy: v0.1.0-rc.33
+- compose_hash: 697752049376de7693ee941e147a0224a70449ba5d44e0c2728d6709265dcff7
+- COMPOSE_DIGEST: sha256:6d4c5b7bc16753dc7daec6af6c44aee5b8d9a854c70a660f2efb77a3ed268093
+- OS image: dstack-0.6.7, os_image_hash e6cd2f2dad00b90830f6e4b647d98056e580590adbf70b3449830c6e69de7ca5
+- MRTD, RTMR0-2: see policy.json
+- GPU policy (requirements.gpu_policy in the measured manifest): {"attest_gpu":false}, gpu_policy_hash 930188e08f58d0c555acff500a40be79c1f7e1d9ae23d26d901486cc9cc1a77d. GPU attestation by the OS is DISABLED by this policy
+- Images: ghcr.io/adverserialai/attest-proxy@sha256:5a41bcfb6d7f4f3d3df53ad5ac39a45d1d32a6db206e35c0380b81d56404824b, ghcr.io/adverserialai/gpu-evidence-collector@sha256:88484069fde3c53f054b7d02645ab075166a24c0a43c2006723f148941967f06, vllm/vllm-openai@sha256:91ee972ab751fb7180bc71c175865e36b091686600dca783d52b2511399810b3, ghcr.io/adverserialai/model-measurer@sha256:5f5f0653a7f75a1414a68a0e063ba7fb628f225cfb81e3a21512c206c7f4ad82, lmsysorg/sglang@sha256:b4f09a2ccbcfcc262d49600c3cd7f8581a793ea7d104947257b6a95500953b90
+- Operator-supplied variables (allowed_envs): CLOUDFLARE_API_TOKEN, HF_TOKEN, METER_INGRESS_SHARED_SECRET, NV_ATTESTATION_SERVICE_KEY
+- First history entry under this release: TO BE FILLED IN
+
 ## v0.1.0-rc.33-reboot-safe
 - Rolled out: 2026-12-12 05:56 UTC
 - Changes: The compose's start-up container (inference-auth-init) now keeps an existing proxy-to-inference token instead of writing a new one at every boot. After a plain reboot by the hosting provider on 2026-12-12 (the VM had been stopped over a billing default), the proxy and the inference server held different tokens and every inference request failed with HTTP 401 while attestation still passed; the service answered again at 07:48 UTC. Nothing else changed: same proxy image, OS image, enclave keys and TLS key.
