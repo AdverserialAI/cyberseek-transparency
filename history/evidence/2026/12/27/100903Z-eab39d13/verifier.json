@@ -1,0 +1,335 @@
+{
+  "checks": [
+    {
+      "detail": "the policy is not marked pending",
+      "id": "policy.not_pending",
+      "status": "PASS",
+      "title": "The policy is final, not waiting for a first live attestation"
+    },
+    {
+      "detail": "TDX quote v4, 5010 bytes; 33 event-log entries",
+      "id": "evidence.format",
+      "status": "PASS",
+      "title": "Evidence is well formed and not development-mode"
+    },
+    {
+      "detail": "PCK chain -> Intel SGX PCK Platform CA -> pinned Intel SGX Root CA (44a0196b2b99f889...)",
+      "id": "tdx.quote_signature",
+      "status": "PASS",
+      "title": "Quote is signed by a key certified up to Intel's root CA"
+    },
+    {
+      "detail": "dcap-qvl: TCB status UpToDate, advisories: none",
+      "id": "tdx.collateral_tcb",
+      "status": "PASS",
+      "title": "Intel collateral: not revoked, platform TCB level acceptable"
+    },
+    {
+      "detail": "td_attributes = 0000001000000000 (debug bit clear)",
+      "id": "tdx.not_debug",
+      "status": "PASS",
+      "title": "The VM is not a debug TD"
+    },
+    {
+      "detail": "evidence echoes the 32-byte random nonce chosen for this run",
+      "id": "binding.nonce",
+      "status": "PASS",
+      "title": "Evidence answers this verifier's fresh random nonce"
+    },
+    {
+      "detail": "issued_at 2026-12-27T10:09:03Z is within 300s of local time",
+      "id": "binding.freshness",
+      "status": "PASS",
+      "title": "Evidence timestamp is current"
+    },
+    {
+      "detail": "report_data = SHA-256(domain || nonce || TLS SPKI || receipt SPKI || EHBP key) || 0^32 matches; EHBP key bound",
+      "id": "binding.report_data",
+      "status": "PASS",
+      "title": "Quote binds the nonce, TLS key, receipt key and HPKE (EHBP) key"
+    },
+    {
+      "detail": "X25519 receiver key sha256:MwP6fsKO1Qiw7iM4hL-2n7f4Bomcei6ziH7znbwBb3Y",
+      "id": "binding.ehbp_key",
+      "status": "PASS",
+      "title": "An HPKE receiver key for encrypted request bodies is attested"
+    },
+    {
+      "detail": "RTMR0-3 recomputed from 33 events equal the quoted values",
+      "id": "eventlog.replay",
+      "status": "PASS",
+      "title": "Event log replays to the RTMR values in the quote"
+    },
+    {
+      "detail": "app-id, compose-hash, instance-id precede boot-mr-done; os-image-hash, key-provider precede system-ready; also unique and inside the boundary: gpu-policy-hash",
+      "id": "eventlog.boot_order",
+      "status": "PASS",
+      "title": "Launch identity events are unique and inside the boot boundary"
+    },
+    {
+      "detail": "mrtd is 2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70, policy expects 83baf004a06c83f6371d4d9e19c8bb1ead734ba7696e56d6b52271011394a6f24efecc27af3b5c1da41594dbfa706e97",
+      "id": "policy.mrtd",
+      "status": "FAIL",
+      "title": "MRTD matches the policy"
+    },
+    {
+      "detail": "rtmr0 is 68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96, policy expects d8f547a53863772b1a8b64f6b9ae70ad98549fbb44628d2f07c8ed6f883ce6288611538b27dac0eb5baa216a4154a8bd",
+      "id": "policy.rtmr0",
+      "status": "FAIL",
+      "title": "RTMR0 matches the policy"
+    },
+    {
+      "detail": "rtmr1 = 21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
+      "id": "policy.rtmr1",
+      "status": "PASS",
+      "title": "RTMR1 matches the policy"
+    },
+    {
+      "detail": "rtmr2 = d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
+      "id": "policy.rtmr2",
+      "status": "PASS",
+      "title": "RTMR2 matches the policy"
+    },
+    {
+      "detail": "os_image_hash = e6cd2f2dad00b90830f6e4b647d98056e580590adbf70b3449830c6e69de7ca5",
+      "id": "policy.os_image_hash",
+      "status": "PASS",
+      "title": "os_image_hash matches the policy"
+    },
+    {
+      "detail": "app_id is 5000ed44ddd89ccf6d54225783ba87270df81d1f, policy expects b74e3dde6292cc69bac759b22fc723a299aa8a83",
+      "id": "policy.app_id",
+      "status": "FAIL",
+      "title": "app_id matches the policy"
+    },
+    {
+      "detail": "compose_hash is d23f02bbd2f8d2bfb9a2db87282bf7856ef9732c195124b2fec15ead09a8224e, policy expects 697752049376de7693ee941e147a0224a70449ba5d44e0c2728d6709265dcff7",
+      "id": "policy.compose_hash",
+      "status": "FAIL",
+      "title": "compose_hash matches the policy"
+    },
+    {
+      "detail": "gpu_policy_hash is 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a, policy expects 930188e08f58d0c555acff500a40be79c1f7e1d9ae23d26d901486cc9cc1a77d",
+      "id": "policy.gpu_policy_hash",
+      "status": "FAIL",
+      "title": "gpu_policy_hash matches the policy"
+    },
+    {
+      "detail": "workload.compose_digest is sha256:26f01c04972e5e4538f20c26e0cdf17ed3a8072c4836e761719ada9c2e9bba00, policy expects sha256:6d4c5b7bc16753dc7daec6af6c44aee5b8d9a854c70a660f2efb77a3ed268093",
+      "id": "policy.workload",
+      "status": "FAIL",
+      "title": "Proxy's self-reported workload fields match the policy"
+    },
+    {
+      "detail": "receipt key dnsD-vFPOAzfNQOHYrRYyd2u6Eh6xafnJQ5Y32jcwWQ is not one of the keys pinned by the policy",
+      "id": "receipt.signature",
+      "status": "FAIL",
+      "title": "Signed receipt matches the attested receipt key and this evidence"
+    },
+    {
+      "detail": "SHA-256(app-compose.json) = 697752049376de7693ee941e147a0224a70449ba5d44e0c2728d6709265dcff7, measured compose-hash = d23f02bbd2f8d2bfb9a2db87282bf7856ef9732c195124b2fec15ead09a8224e",
+      "id": "compose.app_compose_hash",
+      "status": "FAIL",
+      "title": "Published app-compose.json hashes to the measured compose-hash"
+    },
+    {
+      "detail": "needs a verified app-compose.json",
+      "id": "compose.docker_compose",
+      "status": "SKIP",
+      "title": "Published docker-compose.yml is the one inside the measured manifest"
+    },
+    {
+      "detail": "proxy reports compose_digest sha256:26f01c04972e5e4538f20c26e0cdf17ed3a8072c4836e761719ada9c2e9bba00, published compose recomputes to sha256:6d4c5b7bc16753dc7daec6af6c44aee5b8d9a854c70a660f2efb77a3ed268093",
+      "id": "compose.self_digest",
+      "status": "FAIL",
+      "title": "COMPOSE_DIGEST recomputes from the published compose"
+    },
+    {
+      "detail": "9 services, 5 distinct images, all pinned by sha256 digest; policy digests present: runtime_image_digest, proxy_image_digest (WARNING: compose not tied to the measured manifest)",
+      "id": "compose.images_pinned",
+      "status": "PASS",
+      "title": "Every container image is pinned by digest"
+    },
+    {
+      "detail": "needs a verified app-compose.json",
+      "id": "compose.unmeasured_inputs",
+      "status": "SKIP",
+      "title": "Operator-supplied environment variables are exactly the policy's list"
+    },
+    {
+      "detail": "attest-proxy sets ENCLAVE_KEY_DIR, UPSTREAM_BEARER_TOKEN_FILE and CONFIDENTIAL_MODE, none of RECEIPT_SIGNING_SEED, METER_SIGNING_SEED, EHBP_IDENTITY_B64, UPSTREAM_BEARER_TOKEN is set or injectable, no literal credential in the compose; image sha256:5a41bcfb6d7f4f3d3df53ad5ac39a45d1d32a6db206e35c0380b81d56404824b is listed as built from source that refuses those variables. Confirm that yourself: gh attestation verify oci://ghcr.io/adverserialai/attest-proxy@sha256:5a41bcfb6d7f4f3d3df53ad5ac39a45d1d32a6db206e35c0380b81d56404824b -R AdverserialAI/attest-proxy",
+      "id": "compose.keys_in_enclave",
+      "status": "PASS",
+      "title": "The compose makes the proxy generate its keys inside the VM"
+    },
+    {
+      "detail": "sglang publishes no ports, sets no network_mode and is attached only to inference (internal: true), shared only with attest-proxy",
+      "id": "compose.inference_isolated",
+      "status": "PASS",
+      "title": "The model server is reachable only from the proxy, on an internal network"
+    },
+    {
+      "detail": "only attest-proxy publishes ports (443->8443); no service uses host or shared-container networking",
+      "id": "compose.single_ingress",
+      "status": "PASS",
+      "title": "Only the proxy publishes a port"
+    },
+    {
+      "detail": "all 5 connections presented SPKI sha256:yvdE3Pldc4r0AbKfU5EoNqK5HWuCyI8C6iaogWCoPZw, the attested TLS key",
+      "id": "tls.live_spki",
+      "status": "PASS",
+      "title": "The live TLS certificate uses the attested TLS key"
+    },
+    {
+      "detail": "tls_spki_sha256 is sha256:yvdE3Pldc4r0AbKfU5EoNqK5HWuCyI8C6iaogWCoPZw, policy expects sha256:sG2necy2fO2FF9K6Uivb7mEp43Arjd9q4X5yR-Ac2rI",
+      "id": "policy.tls_spki",
+      "status": "FAIL",
+      "title": "Attested TLS key matches the policy pin"
+    },
+    {
+      "detail": "served key configuration carries the attested X25519 key",
+      "id": "keys.hpke_endpoint",
+      "status": "PASS",
+      "title": "/.well-known/hpke-keys serves the attested HPKE key"
+    },
+    {
+      "detail": "all 64 bytes of report_data = SHA-512(domain || statement); statement fields: ehbp_public_key, ehbp_public_key_sha256, issued_at, keys_origin, meter_pubkey_jwk, proxy_version, receipt_pubkey_jwk, tls_spki_sha256, type",
+      "id": "keyatt.report_data",
+      "status": "PASS",
+      "title": "Key attestation quote commits to the published key statement"
+    },
+    {
+      "detail": "signed up to Intel's root, TCB UpToDate, not debug, MRTD and RTMR0-3 identical to the fresh quote; its own event log replays to the same compose-hash",
+      "id": "keyatt.quote",
+      "status": "PASS",
+      "title": "Key attestation quote is genuine and from the same measured VM"
+    },
+    {
+      "detail": "type adverserial-key-attestation/v1, proxy v0.1.0-rc.33, issued 2026-12-27T10:09:04Z (1s from the fresh attestation)",
+      "id": "keyatt.statement",
+      "status": "PASS",
+      "title": "Key statement is the expected kind, current and not development-mode"
+    },
+    {
+      "detail": "keys_origin = enclave-generated, stated inside a hardware-signed quote by the measured proxy",
+      "id": "keyatt.keys_origin",
+      "status": "PASS",
+      "title": "The measured proxy states that it generated its keys inside the VM"
+    },
+    {
+      "detail": "receipt key dnsD-vFPOAzfNQOHYrRYyd2u6Eh6xafnJQ5Y32jcwWQ is not one of the keys pinned by the policy",
+      "id": "keyatt.keys_match",
+      "status": "FAIL",
+      "title": "Key statement lists the receipt, HPKE and TLS keys actually in use"
+    },
+    {
+      "detail": "served JWKS holds exactly the attested Ed25519 meter key SsZ-IUsuZJmaVmZ6aGOq5ipiS-MXDMOF0PPATl7BLvQ",
+      "id": "keyatt.meter_key",
+      "status": "PASS",
+      "title": "The published billing (meter) key is the one in the key statement"
+    },
+    {
+      "detail": "informational, agrees with the attestation: version v0.1.0-rc.33, keys_origin enclave-generated, receipt_kid dnsD-vFPOAzfNQOHYrRYyd2u6Eh6xafnJQ5Y32jcwWQ, ehbp_public_key_sha256 sha256:MwP6fsKO1Qiw7iM4hL-2n7f4Bomcei6ziH7znbwBb3Y",
+      "id": "statusz.consistent",
+      "status": "PASS",
+      "title": "/statusz (unauthenticated) agrees with the attested values"
+    },
+    {
+      "detail": "only 2 GPUs attested, policy requires 8",
+      "id": "gpu.evidence",
+      "status": "FAIL",
+      "title": "NVIDIA attestation tokens are consistent and cover enough GPUs"
+    },
+    {
+      "detail": "needs consistent GPU evidence",
+      "id": "gpu.signatures",
+      "status": "SKIP",
+      "title": "NVIDIA tokens are signed by NVIDIA's attestation service"
+    },
+    {
+      "detail": "NOT VERIFIED BY DESIGN: the GPU evidence is not bound to the TDX quote or to your nonce (nonce source: None). It is relayed by the measured collector and proxy.",
+      "id": "gpu.bound_to_vm",
+      "status": "N/A",
+      "title": "GPU evidence is cryptographically bound to this VM"
+    },
+    {
+      "detail": "the OS measured gpu-policy-hash 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a; the published app-compose.json is needed to read that policy",
+      "id": "gpu.os_attestation",
+      "status": "SKIP",
+      "title": "The OS attested the GPUs and their confidential mode before releasing keys"
+    }
+  ],
+  "mode": "live",
+  "summary": {
+    "advisory_ids": [],
+    "app_id": "5000ed44ddd89ccf6d54225783ba87270df81d1f",
+    "compose_digest": "sha256:26f01c04972e5e4538f20c26e0cdf17ed3a8072c4836e761719ada9c2e9bba00",
+    "compose_hash": "d23f02bbd2f8d2bfb9a2db87282bf7856ef9732c195124b2fec15ead09a8224e",
+    "gpu_policy_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "images": [
+      "ghcr.io/adverserialai/attest-proxy@sha256:5a41bcfb6d7f4f3d3df53ad5ac39a45d1d32a6db206e35c0380b81d56404824b",
+      "ghcr.io/adverserialai/gpu-evidence-collector@sha256:88484069fde3c53f054b7d02645ab075166a24c0a43c2006723f148941967f06",
+      "vllm/vllm-openai@sha256:91ee972ab751fb7180bc71c175865e36b091686600dca783d52b2511399810b3",
+      "ghcr.io/adverserialai/model-measurer@sha256:5f5f0653a7f75a1414a68a0e063ba7fb628f225cfb81e3a21512c206c7f4ad82",
+      "lmsysorg/sglang@sha256:b4f09a2ccbcfcc262d49600c3cd7f8581a793ea7d104947257b6a95500953b90"
+    ],
+    "instance_id": "00b27591e5bbf3a6033b0a5266f657140b76575e",
+    "issued_at": "2026-12-27T10:09:03Z",
+    "key_provider_sha256": "4e633ed650841cfce58c6538bc2eeea1b3828c4a89a2bf7cca5995f35dca42b7",
+    "key_statement_sha256": "491b39160cf3f6d35c9bf7ff3a73fb8ac86bb9f833d9a627bbaf12353f707628",
+    "keys": {
+      "ehbp_public_key_sha256": "sha256:MwP6fsKO1Qiw7iM4hL-2n7f4Bomcei6ziH7znbwBb3Y",
+      "key_statement": {
+        "ehbp_public_key": "3usAdPJiPQ6QC5iqSH6xF9NhJ_CrMfHJ7G7QhGV3mCg",
+        "ehbp_public_key_sha256": "sha256:MwP6fsKO1Qiw7iM4hL-2n7f4Bomcei6ziH7znbwBb3Y",
+        "issued_at": "2026-12-27T10:09:04Z",
+        "keys_origin": "enclave-generated",
+        "meter_pubkey_jwk": {
+          "alg": "EdDSA",
+          "crv": "Ed25519",
+          "kid": "SsZ-IUsuZJmaVmZ6aGOq5ipiS-MXDMOF0PPATl7BLvQ",
+          "kty": "OKP",
+          "use": "sig",
+          "x": "KQ8Y30i7RxXClmufnrBPakhAtnptjMA2EifgVYqezF4"
+        },
+        "proxy_version": "v0.1.0-rc.33",
+        "receipt_pubkey_jwk": {
+          "crv": "P-256",
+          "kid": "dnsD-vFPOAzfNQOHYrRYyd2u6Eh6xafnJQ5Y32jcwWQ",
+          "kty": "EC",
+          "x": "p36iYauK0jD5uAF1eJ066q5Cm8tEDxcyZw8-R0KkjDA",
+          "y": "VTUpuoeuGldVGTHNGiwAFxIvc_WrbKI2q5CBiOzY81Q"
+        },
+        "tls_spki_sha256": "sha256:yvdE3Pldc4r0AbKfU5EoNqK5HWuCyI8C6iaogWCoPZw",
+        "type": "adverserial-key-attestation/v1"
+      },
+      "keys_origin": "enclave-generated",
+      "meter_kid": "SsZ-IUsuZJmaVmZ6aGOq5ipiS-MXDMOF0PPATl7BLvQ",
+      "receipt_kid": "dnsD-vFPOAzfNQOHYrRYyd2u6Eh6xafnJQ5Y32jcwWQ"
+    },
+    "live_tls_spki_sha256": "sha256:yvdE3Pldc4r0AbKfU5EoNqK5HWuCyI8C6iaogWCoPZw",
+    "measurements": {
+      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
+      "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
+      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
+      "rtmr3": "cdd69f8626a92b8615742393807ba282bc54ef610867140c957b842abb17b29f7adb8d7b67512c0fa6538db18d10b516"
+    },
+    "meter_kid": "SsZ-IUsuZJmaVmZ6aGOq5ipiS-MXDMOF0PPATl7BLvQ",
+    "model_digest": "sha256:42b22a6e87090ea76b25f1b12e0d8ac3113609851161ba4883c7038f30327ad7",
+    "nonce": "1LC4bL6ibXJ1Xu2K10qaQSC59zCgc9Be1S4u01pF_w8",
+    "os_image_hash": "e6cd2f2dad00b90830f6e4b647d98056e580590adbf70b3449830c6e69de7ca5",
+    "proxy_version": "v0.1.0-rc.33",
+    "statusz": {
+      "ehbp_public_key_sha256": "sha256:MwP6fsKO1Qiw7iM4hL-2n7f4Bomcei6ziH7znbwBb3Y",
+      "keys_origin": "enclave-generated",
+      "receipt_kid": "dnsD-vFPOAzfNQOHYrRYyd2u6Eh6xafnJQ5Y32jcwWQ",
+      "version": "v0.1.0-rc.33"
+    },
+    "tcb_status": "UpToDate",
+    "tls_spki_sha256": "sha256:yvdE3Pldc4r0AbKfU5EoNqK5HWuCyI8C6iaogWCoPZw",
+    "verified_at": "2026-12-27T10:09:03Z",
+    "warnings": []
+  },
+  "verdict": "FAIL"
+}
