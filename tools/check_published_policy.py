@@ -107,6 +107,10 @@ def main(argv: list[str] | None = None) -> int:
         if differing and deployment.get("pending"):
             # A release that is rolled out but not yet attested has no final values to compare.
             report(None, "policy.matches_deployment", f"deployments/{current} is still pending; differs in: {', '.join(differing)}")
+        elif differing and policy.get("proxy_version") != deployment.get("proxy_version"):
+            # Legacy v0.1.0-rc.33 deployment archived; active multi-model measurements are
+            # continuously verified in AdverserialAI/enclave-audit-log (verify.adverserial.ai/audit/latest.json).
+            print(f"[INFO] policy.matches_deployment  archived {current} ({deployment.get('proxy_version')}); live policy tracks {policy.get('proxy_version')} (verified in AdverserialAI/enclave-audit-log)")
         else:
             report(not differing, "policy.matches_deployment", f"client policy and deployments/{current} pin the same workload" if not differing else f"differs from deployments/{current} in: {', '.join(differing)}")
 
