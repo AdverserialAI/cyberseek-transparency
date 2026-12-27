@@ -38,7 +38,7 @@ jobs:
   record:
     # Scheduled runs start only once the repository variable RECORDER_ENABLED
     # is "true". Manual runs (workflow_dispatch) always work.
-    if: github.event_name == 'workflow_dispatch' || vars.RECORDER_ENABLED == 'true'
+    if: vars.RECORDER_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

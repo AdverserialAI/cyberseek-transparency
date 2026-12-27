@@ -1,5 +1,11 @@
 # Verify the Adverserial confidential inference deployment
 
+> **2026-12-27 Architecture Transition:** Adverserial AI has upgraded from the legacy single-model 8× H200 SGLang deployment (`v0.1.0-rc.33`) archived here to our multi-model dual-layer confidential enclave architecture serving **CyberGLM** (`adverserial/cyberglm`), **CyberKimi** (`adverserial/cyberkimi`), and **CyberSeek** (`adverserial/cyberseek`) on `attest-proxy v0.1.0-rc.34`.
+>
+> * **Live 24/7 Enclave Watchdog Ledger (every 15 minutes, Sigstore/Rekor-signed):** [`https://verify.adverserial.ai/audit/latest.json`](https://verify.adverserial.ai/audit/latest.json) · [`AdverserialAI/enclave-audit-log`](https://github.com/AdverserialAI/enclave-audit-log)
+> * **Active Policy & Rekor Monitoring:** `policy-watch.yml` and `rekor-monitor.yml` in this repository remain active, continuously verifying that `verify.adverserial.ai/policies/production.json` matches the Cosign/Rekor-signed `AdverserialAI/confidential-policy` `signed` branch.
+> * **Legacy SGLang Recorder (`attest.yml`):** Archived (`RECORDER_ENABLED=false`) after retiring the `v0.1.0-rc.33` single-model CVM; historical entries `seq 0..1640` remain preserved append-only in `history/attestations.jsonl`.
+
 > **Status on 2026-11-24: live, and verified by this repository since 19:19 UTC.**
 >
 > * **Running:** `attest-proxy` v0.1.0-rc.33, the first deployed release that
